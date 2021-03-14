@@ -1,5 +1,6 @@
 AnimeTaskの使用例を紹介します。  
-動きだけでなく、ソースコードの美しさも併せてご覧ください。
+動きだけでなく、ソースコードの美しさも併せてご覧ください。  
+[#AnimeTaskGallery](https://twitter.com/search?q=%23AnimeTaskGallery&src=typed_query&f=live)
 
 ## 基本
 
