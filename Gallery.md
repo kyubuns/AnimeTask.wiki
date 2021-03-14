@@ -2,6 +2,24 @@ AnimeTaskの使用例を紹介します。
 動きだけでなく、ソースコードの美しさも併せてご覧ください。  
 [#AnimeTaskGallery](https://twitter.com/search?q=%23AnimeTaskGallery&src=typed_query&f=live)
 
+## 回転
+
+```csharp
+await UniTask.WhenAll(
+    Enumerable.Range(1, 8)
+        .Select(async i =>
+        {
+            var disc = prefabs.CreateDisc(new Vector3(0f, 3f));
+            await Anime.Delay(i * 0.1f);
+            await Easing.Create<InOutCubic>(0.0f, Mathf.PI * 2.0f, 2f)
+                .Convert(x => new Vector3(Mathf.Sin(x), Mathf.Cos(x), 0.0f) * 3.0f)
+                .ToLocalPosition(disc);
+        })
+);
+```
+
+![gif_animation_010](https://user-images.githubusercontent.com/961165/111069877-7abc5300-8512-11eb-90cd-3035e0369e13.gif)
+
 ## 基本
 
 ```csharp
