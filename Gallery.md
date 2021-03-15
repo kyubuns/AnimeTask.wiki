@@ -2,6 +2,18 @@ AnimeTaskの使用例を紹介します。
 動きだけでなく、ソースコードの美しさも併せてご覧ください。  
 [#AnimeTaskGallery](https://twitter.com/search?q=%23AnimeTaskGallery&src=typed_query&f=live)
 
+## 点滅
+
+```csharp
+while (true)
+{
+    await Easing.Create<InCubic>(to: 0f, duration: 0.3f).ToColorA(rectangle);
+    await Easing.Create<OutCubic>(to: 1f, duration: 0.3f).ToColorA(rectangle);
+}
+```
+
+![gif_animation_003](https://user-images.githubusercontent.com/961165/111151708-2c22bd80-85d3-11eb-84e6-da377f662a21.gif)
+
 ## 回転
 
 ```csharp
