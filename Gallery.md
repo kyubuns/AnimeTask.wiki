@@ -2,6 +2,11 @@ AnimeTaskの使用例を紹介します。
 動きだけでなく、ソースコードの美しさも併せてご覧ください。  
 [#AnimeTaskGallery](https://twitter.com/search?q=%23AnimeTaskGallery&src=typed_query&f=live)
 
+「AnimeTaskでこういうアニメーションはどう書くの？」  
+「こういうのは出来るの？」  
+というお題、挑戦状、受付中です。  
+[twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
+
 ## スコア表示
 
 ```csharp
