@@ -2,6 +2,37 @@ AnimeTaskの使用例を紹介します。
 動きだけでなく、ソースコードの美しさも併せてご覧ください。  
 [#AnimeTaskGallery](https://twitter.com/search?q=%23AnimeTaskGallery&src=typed_query&f=live)
 
+## スコア表示
+
+```csharp
+var score = new IntReactiveProperty(0);
+score.SubscribeToText(targetText, x => $"Target: {x:0000}");
+
+var displayScore = new FloatReactiveProperty(0f);
+displayScore.SubscribeToText(scoreText, x => $"Score: {x:0000}");
+
+score.SubscribeTask(async (x, cancellationToken) =>
+{
+    await Easing.Create<Linear>(to: x, duration: 0.5f).ToReactiveProperty(displayScore, cancellationToken);
+});
+
+await Anime.Delay(0.5f);
+
+score.Value = 100;
+await Anime.Delay(0.75f);
+
+score.Value = 1000;
+await Anime.Delay(0.75f);
+
+score.Value = 5000;
+await Anime.Delay(0.3f);
+
+score.Value = 0;
+await Anime.Delay(0.5f);
+```
+
+![gif_animation_012](https://user-images.githubusercontent.com/961165/111242551-bd7d4880-8642-11eb-85c8-5f27e3c8a971.gif)
+
 ## 点滅
 
 ```csharp
