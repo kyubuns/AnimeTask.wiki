@@ -7,6 +7,16 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## ボタン
+
+![gif_animation_017](https://user-images.githubusercontent.com/961165/111553746-55f10580-87c8-11eb-872f-6c5aa2b0ae9c.gif)
+
+```csharp
+await Easing.Create<InQuart>(to: 0.8f, duration: 0.1f).ToLocalScale(button);
+await UniTask.Delay(TimeSpan.FromSeconds(0.5));
+await Easing.Create<OutElastic>(to: 1f, duration: 0.4f).ToLocalScale(button);
+```
+
 ## 動きの合成
 
 ![gif_animation_013](https://user-images.githubusercontent.com/961165/111398263-7bb5d600-8706-11eb-9252-e18b33f131e4.gif)
