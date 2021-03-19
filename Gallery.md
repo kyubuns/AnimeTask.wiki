@@ -7,6 +7,34 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## アイコンメニュー
+
+![gif_animation_018](https://user-images.githubusercontent.com/961165/111719606-9079a180-889f-11eb-8583-7e0aac160f36.gif)
+
+```csharp
+IEnumerable<UniTask> MenuCategoryAnimation(Vector1EasingAnimator baseAnimation)
+{
+    return categories.Select((x, i) =>
+    {
+        var distance = (i + 1) * 1.5f;
+        return baseAnimation
+            .Convert(d => startX + Mathf.Min(d, distance))
+            .ToLocalPositionX(x);
+    });
+}
+
+var maxDistance = (categoryNum + 1) * 1.5f;
+var openAnimation = Easing.Create<InOutQuart>(start: 0f, end: maxDistance, duration: 0.6f);
+await MenuCategoryAnimation(openAnimation);
+
+await UniTask.Delay(TimeSpan.FromSeconds(0.4));
+
+var closeAnimation = Easing.Create<InOutQuart>(start: maxDistance, end: 0f, duration: 0.6f);
+await MenuCategoryAnimation(closeAnimation);
+
+await UniTask.Delay(TimeSpan.FromSeconds(0.4));
+```
+
 ## ボタン
 
 ![gif_animation_017](https://user-images.githubusercontent.com/961165/111553746-55f10580-87c8-11eb-872f-6c5aa2b0ae9c.gif)
