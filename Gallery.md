@@ -7,7 +7,7 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
-## アルバム
+## サムネイル
 
 ![gif_animation_015](https://user-images.githubusercontent.com/961165/111858073-6b596180-8979-11eb-985f-b180b1e29f45.gif)
 
