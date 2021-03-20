@@ -7,6 +7,40 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## 画像一覧
+
+![gif_animation_015](https://user-images.githubusercontent.com/961165/111858073-6b596180-8979-11eb-985f-b180b1e29f45.gif)
+
+```csharp
+var animations = new List<UniTask>();
+for (var x = 0; x < 8; ++x)
+{
+    for (var y = 0; y < 6; ++y)
+    {
+        var rectangle = prefabs.CreateRectangle(
+            position: new Vector3(x * (width + margin), -y * (height + margin), 0f),
+            size: new Vector2(baseSize, baseSize)
+        );
+
+        var delay = TimeSpan.FromSeconds((x + y) * 0.1f);
+        animations.Add(UniTask.Create(async () =>
+        {
+            await UniTask.Delay(delay);
+            await UniTask.WhenAll(
+                Easing.Create<OutBounce>(width, 0.5f).ToLocalScaleX(rectangle),
+                Easing.Create<OutBounce>(height, 0.5f).ToLocalScaleY(rectangle)
+            );
+            await UniTask.Delay(TimeSpan.FromSeconds(1));
+            await UniTask.WhenAll(
+                Easing.Create<InQuart>(baseSize, 0.5f).ToLocalScaleX(rectangle),
+                Easing.Create<InQuart>(baseSize, 0.5f).ToLocalScaleY(rectangle)
+            );
+        }));
+    }
+}
+await animations;
+```
+
 ## アイコンメニュー
 
 ![gif_animation_018](https://user-images.githubusercontent.com/961165/111719606-9079a180-889f-11eb-8583-7e0aac160f36.gif)
