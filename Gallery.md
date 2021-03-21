@@ -7,6 +7,28 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## しゅわしゅわ
+
+![gif_animation_016](https://user-images.githubusercontent.com/961165/111890646-cac57900-8a2e-11eb-9430-7b7831e7c441.gif)
+
+```csharp
+var animations = Enumerable.Range(0, 256).Select(async i =>
+{
+    var disc = prefabs.CreateDisc();
+    var r = Random.Range(0f, Mathf.PI * 2f);
+    var x = Random.Range(-6f, 6f);
+    var startY = Random.Range(-12f, -7f);
+    var endY = Random.Range(2f, 8f);
+    var duration = Random.Range(2f, 4f);
+    await UniTask.WhenAll(
+        Easing.Create<InQuart>(start: r, end: r + Mathf.PI * 2f, duration).Convert(p => Mathf.Sin(p) + x).ToLocalPositionX(disc),
+        Easing.Create<InQuart>(start: startY, end: endY, duration).ToLocalPositionY(disc),
+        Easing.Create<InQuart>(start: 1f, end: 0f, duration).ToColorA(disc)
+    );
+});
+await animations;
+```
+
 ## サムネイル
 
 ![gif_animation_015](https://user-images.githubusercontent.com/961165/111858073-6b596180-8979-11eb-985f-b180b1e29f45.gif)
