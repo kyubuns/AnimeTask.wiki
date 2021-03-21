@@ -12,7 +12,7 @@ AnimeTaskの使用例を紹介します。
 ![gif_animation_016](https://user-images.githubusercontent.com/961165/111890646-cac57900-8a2e-11eb-9430-7b7831e7c441.gif)
 
 ```csharp
-var animations = Enumerable.Range(0, 256).Select(async i =>
+await Enumerable.Range(0, 256).Select(async i =>
 {
     var disc = prefabs.CreateDisc();
     var r = Random.Range(0f, Mathf.PI * 2f);
@@ -26,7 +26,6 @@ var animations = Enumerable.Range(0, 256).Select(async i =>
         Easing.Create<InQuart>(start: 1f, end: 0f, duration).ToColorA(disc)
     );
 });
-await animations;
 ```
 
 ## サムネイル
