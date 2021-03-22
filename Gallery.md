@@ -7,6 +7,30 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## タイトル画面
+
+![gif_animation_022](https://user-images.githubusercontent.com/961165/111925913-ffe4d080-8aed-11eb-81ac-bc3ff1c057de.gif)
+
+```csharp
+await texts.Select((text, i) => UniTask.Create(async () =>
+{
+    var y = startY - i * spacing;
+    await UniTask.Delay(TimeSpan.FromSeconds(i * 0.2f));
+    await UniTask.WhenAll(
+        Easing.Create<OutQuart>(start: y - 200f, end: y, duration: 1f).ToAnchoredPositionY(text),
+        Easing.Create<OutQuart>(start: 0f, end: 1f, duration: 1f).ToColorA(text)
+    );
+}));
+
+await UniTask.Delay(TimeSpan.FromSeconds(1));
+await Easing.Create<InQuart>(start: 0f, end: 1f, duration: 0.5f).ToColorA(square);
+
+foreach (var text in texts) GameObject.Destroy(text);
+
+await UniTask.Delay(TimeSpan.FromSeconds(0.5));
+await Easing.Create<OutQuart>(start: 1f, end: 0f, duration: 0.5f).ToColorA(square);
+```
+
 ## しゅわしゅわ
 
 ![gif_animation_016](https://user-images.githubusercontent.com/961165/111890646-cac57900-8a2e-11eb-9430-7b7831e7c441.gif)
