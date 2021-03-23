@@ -7,6 +7,39 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## ダメージ量が見えるHPゲージ
+
+![gif_animation_023](https://user-images.githubusercontent.com/961165/112076173-481ef400-8bbd-11eb-94d6-c32e14ef077d.gif)
+
+```csharp
+var hp = new FloatReactiveProperty(maxHp);
+var displayHp = new FloatReactiveProperty(hp.Value);
+
+hp.Zip(hp.Skip(1), ValueTuple.Create).SubscribeTask(async (x, cancellationToken) =>
+{
+    displayHp.Value = x.Item1;
+    await UniTask.Delay(TimeSpan.FromSeconds(0.2f), cancellationToken: cancellationToken);
+    await Easing.Create<Linear>(to: x.Item2, duration: 0.4f).ToReactiveProperty(displayHp, cancellationToken);
+});
+
+hp.Subscribe(x => image.fillAmount = x / maxHp).AddTo(image);
+displayHp.Subscribe(x => red.fillAmount = x / maxHp).AddTo(red);
+
+await Anime.Delay(0.3f);
+
+hp.Value = 80;
+await Anime.Delay(0.9f);
+
+hp.Value = 50;
+await Anime.Delay(0.9f);
+
+hp.Value = 0;
+await Anime.Delay(0.9f);
+
+hp.Value = 100;
+await Anime.Delay(0.9f);
+```
+
 ## タイトル画面
 
 ![gif_animation_022](https://user-images.githubusercontent.com/961165/111925913-ffe4d080-8aed-11eb-81ac-bc3ff1c057de.gif)
