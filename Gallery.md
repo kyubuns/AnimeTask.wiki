@@ -7,6 +7,24 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## 距離から移動時間計算
+
+![gif_animation_020](https://user-images.githubusercontent.com/961165/112236460-e07fac00-8c83-11eb-9d05-b2e26e3caafd.gif)
+
+```csharp
+await rectangles.Select(
+    rectangle => Easing.Create<OutQuart>(Vector3.zero, duration: l => l / 10f).ToLocalPosition(rectangle)
+);
+
+await UniTask.Delay(TimeSpan.FromSeconds(0.2));
+
+await rectangles.Zip(randomPositions, ValueTuple.Create).Select(
+    x => Easing.Create<OutQuart>(x.Item2, duration: l => l / 10f).ToLocalPosition(x.Item1)
+);
+
+await UniTask.Delay(TimeSpan.FromSeconds(0.2));
+```
+
 ## ダメージ量が見えるHPゲージ
 
 ![gif_animation_023](https://user-images.githubusercontent.com/961165/112076173-481ef400-8bbd-11eb-94d6-c32e14ef077d.gif)
