@@ -7,6 +7,29 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## アクションゲーム風ダメージ表示
+
+![gif_animation_027](https://user-images.githubusercontent.com/961165/112554381-84df2b00-8e09-11eb-9e2b-4a1a8c14fbc6.gif)
+
+```csharp
+await Enumerable.Range(0, 8).Select(x =>
+    UniTask.Create(async () =>
+    {
+        await Anime.Delay(Random.Range(0, 1f));
+
+        var position = Random.insideUnitCircle * 300f;
+        var text = prefabs.CreateText(Random.Range(1, 100).ToString(), position);
+        text.fontSize = 40;
+        await Easing.Create<InQuart>(start: 1.5f, end: 1.0f, duration: 0.2f).ToLocalScale(text);
+        await Anime.Delay(0.8f);
+        await UniTask.WhenAll(
+            Easing.Create<Linear>(to: position.y + 60f, duration: 0.2f).ToLocalPositionY(text),
+            Easing.Create<Linear>(to: 0f, duration: 0.2f).ToColorA(text)
+        );
+    })
+);
+```
+
 ## RPGのダメージ表記
 
 ![gif_animation_035](https://user-images.githubusercontent.com/961165/112400131-08861280-8d4b-11eb-845f-c179ac01b7e8.gif)
