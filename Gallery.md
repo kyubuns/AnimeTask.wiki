@@ -7,6 +7,19 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## RPGのダメージ表記
+
+![gif_animation_035](https://user-images.githubusercontent.com/961165/112400131-08861280-8d4b-11eb-845f-c179ac01b7e8.gif)
+
+```csharp
+await texts.Select((text, i) => UniTask.Create(async () =>
+{
+    await Anime.Delay(i * 0.1f);
+    await Easing.Create<OutQuart>(to: 125f, duration: 0.1f).ToLocalPositionY(text);
+    await Easing.Create<OutBounce>(to: 0f, duration: 0.3f).ToLocalPositionY(text);
+}));
+```
+
 ## 距離から移動時間計算
 
 ![gif_animation_020](https://user-images.githubusercontent.com/961165/112236460-e07fac00-8c83-11eb-9d05-b2e26e3caafd.gif)
