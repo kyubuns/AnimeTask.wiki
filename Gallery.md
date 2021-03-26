@@ -7,6 +7,26 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## 画面転換-ブロック
+
+![gif_animation_019](https://user-images.githubusercontent.com/961165/112702045-9a218b80-8ed5-11eb-9288-1388d32d1cd5.gif)
+
+```csharp
+var blocks = Enumerable.Range(-5, 10).SelectMany(x =>
+{
+    return Enumerable.Range(-4, 8).Select(y =>
+    {
+        return prefabs.CreateSquare(new Vector3(x, y, 0f));
+    });
+}).ToArray();
+
+var closeAnimation = Easing.Create<OutElastic>(start: 0f, end: 1f, duration: 1f);
+await blocks.Shuffle().Select((x, i) => Animator.Delay<float>(i * 0.03f).Concat(closeAnimation).ToLocalScale(x));
+
+var openAnimation = Easing.Create<OutQuart>(start: 1f, end: 0f, duration: 1f);
+await blocks.Shuffle().Select((x, i) => Animator.Delay<float>(i * 0.03f).Concat(openAnimation).ToLocalScale(x));
+```
+
 ## アクションゲーム風ダメージ表示
 
 ![gif_animation_027](https://user-images.githubusercontent.com/961165/112554381-84df2b00-8e09-11eb-9e2b-4a1a8c14fbc6.gif)
