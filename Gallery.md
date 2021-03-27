@@ -7,6 +7,37 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## 時間を決めない移動
+
+![gif_animation_039](https://user-images.githubusercontent.com/961165/112734802-5db06700-8f8b-11eb-8990-e4ec41dcac66.gif)
+
+```csharp
+public class LimitAnimator : IAnimator<float>
+{
+    private readonly float speed;
+    private readonly float limit;
+
+    public LimitAnimator(float speed, float limit)
+    {
+        this.speed = speed;
+        this.limit = limit;
+    }
+
+    public (float, float) Update(float time)
+    {
+        var value = speed * time;
+        if (value > limit) return (limit, time - 0.01f);
+        return (value, time);
+    }
+}
+
+for (var i = 1; i <= 4; ++i)
+{
+    var disc = prefabs.CreateDisc(new Vector3(0f, i * -2f));
+    await new LimitAnimator(speed: i * 4f, limit: 10f).ToLocalPositionX(disc);
+}
+```
+
 ## 画面転換-ブロック
 
 ![gif_animation_019](https://user-images.githubusercontent.com/961165/112702045-9a218b80-8ed5-11eb-9288-1388d32d1cd5.gif)
