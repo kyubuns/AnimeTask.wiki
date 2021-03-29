@@ -11,7 +11,6 @@ AnimeTaskの使用例を紹介します。
 
 ![gif_animation_037](https://user-images.githubusercontent.com/961165/112774258-105bf480-9074-11eb-87d6-608087212327.gif)
 
-
 ```csharp
 await Enumerable.Range(0, 32).Select((x, i) => UniTask.Create(async () =>
 {
