@@ -9,7 +9,8 @@ AnimeTaskの使用例を紹介します。
 
 ## 重力
 
-![carbon](https://user-images.githubusercontent.com/961165/112774233-fb7f6100-9073-11eb-8197-8d8fb9bc6f2c.png)
+![gif_animation_037](https://user-images.githubusercontent.com/961165/112774258-105bf480-9074-11eb-87d6-608087212327.gif)
+
 
 ```csharp
 await Enumerable.Range(0, 32).Select((x, i) => UniTask.Create(async () =>
