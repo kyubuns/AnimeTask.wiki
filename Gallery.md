@@ -7,6 +7,23 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+## 重力
+
+![carbon](https://user-images.githubusercontent.com/961165/112774233-fb7f6100-9073-11eb-8197-8d8fb9bc6f2c.png)
+
+```csharp
+await Enumerable.Range(0, 32).Select((x, i) => UniTask.Create(async () =>
+{
+    await Anime.Delay(i * 0.1f);
+    var disc = prefabs.CreateDisc(Vector3.zero);
+    await Moving.Gravity(
+        velocity: new Vector3(Random.Range(-xRange, xRange), Random.Range(yRangeMin, yRangeMax)),
+        acceleration: Vector3.down * 9.8f,
+        duration: 3f
+    ).ToLocalPosition(disc);
+}));
+```
+
 ## ランダム
 
 ![gif_animation_038](https://user-images.githubusercontent.com/961165/112734858-a49e5c80-8f8b-11eb-9c36-8c2c6aad7282.gif)
