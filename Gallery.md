@@ -11,6 +11,29 @@ AnimeTaskの使用例を紹介します。
 
 [MIT LICENSE](https://github.com/kyubuns/AnimeTask/blob/main/LICENSE) will be applied to this code as well as the AnimeTask itself.
 
+## サークルメニュー
+
+![gif_animation_014](https://user-images.githubusercontent.com/961165/112911777-1368ea80-9131-11eb-8f20-eec29b0f067e.gif)
+
+```csharp
+async UniTask Animation(Disc disc, int i, float start, float end)
+{
+    await Easing.Create<InOutQuart>(start, end, duration: 1f)
+        .Convert(x =>
+        {
+            var r = x * Mathf.PI + (Mathf.PI * 2.0f / 8f) * i;
+            return new Vector3(Mathf.Sin(r), Mathf.Cos(r), 0.0f) * x * 3f;
+        })
+        .ToLocalPosition(disc);
+}
+
+var discs = Enumerable.Range(0, 8).Select(x => prefabs.CreateDisc()).ToArray();
+await UniTask.WhenAll(discs.Select((disc, i) => Animation(disc, i, start: 0f, end: 1f)));
+await UniTask.Delay(TimeSpan.FromSeconds(0.25));
+await UniTask.WhenAll(discs.Select((disc, i) => Animation(disc, i, start: 1f, end: 0f)));
+await UniTask.Delay(TimeSpan.FromSeconds(0.25));
+```
+
 ## 重力
 
 ![gif_animation_037](https://user-images.githubusercontent.com/961165/112774258-105bf480-9074-11eb-87d6-608087212327.gif)
