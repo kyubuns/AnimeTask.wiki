@@ -7,6 +7,10 @@ AnimeTaskの使用例を紹介します。
 というお題、挑戦状、受付中です。  
 [twitterへのリプライ](https://twitter.com/kyubuns)か、[メッセージフォーム](https://kyubuns.dev/message.html)からどうぞ。
 
+# LICENSE
+
+[MIT LICENSE](https://github.com/kyubuns/AnimeTask/blob/main/LICENSE) will be applied to this code as well as the AnimeTask itself.
+
 ## 重力
 
 ![gif_animation_037](https://user-images.githubusercontent.com/961165/112774258-105bf480-9074-11eb-87d6-608087212327.gif)
