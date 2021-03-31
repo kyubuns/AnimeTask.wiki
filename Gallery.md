@@ -11,6 +11,39 @@ AnimeTaskの使用例を紹介します。
 
 [MIT LICENSE](https://github.com/kyubuns/AnimeTask/blob/main/LICENSE) will be applied to this code as well as the AnimeTask itself.
 
+## ルーレット
+
+![gif_animation_024](https://user-images.githubusercontent.com/961165/113223954-49d76e80-92c5-11eb-86e2-0aabc4363dc1.gif)
+
+```csharp
+foreach (var text in texts)
+{
+    var cancellationToken = text.GetAnimationCanceller().Token;
+    UniTask.Create(async () =>
+    {
+        while (true)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            text.text = Random.Range(0, 10).ToString();
+            await UniTask.Yield(cancellationToken: cancellationToken);
+        }
+    }).Forget();
+}
+
+await Anime.Delay(1f);
+
+foreach (var text in texts)
+{
+    text.GetAnimationCanceller().Cancel();
+    text.color = prefabs.White;
+    text.text = Random.Range(0, 10).ToString();
+    await Easing.Create<InQuart>(to: 1.5f, duration: 0.1f)
+        .Concat(Easing.Create<OutQuart>(to: 1f, duration: 0.1f))
+        .ToLocalScale(text);
+    await Anime.Delay(1f);
+}
+```
+
 ## FIRST
 
 ![gif_animation_040](https://user-images.githubusercontent.com/961165/113072188-6ca04f00-9201-11eb-9a34-0f4ab3a1dad6.gif)
