@@ -11,7 +11,7 @@ AnimeTaskの使用例を紹介します。
 
 [MIT LICENSE](https://github.com/kyubuns/AnimeTask/blob/main/LICENSE) will be applied to this code as well as the AnimeTask itself.
 
-## ルーレット
+## スロット
 
 ![gif_animation_024](https://user-images.githubusercontent.com/961165/113223954-49d76e80-92c5-11eb-86e2-0aabc4363dc1.gif)
 
