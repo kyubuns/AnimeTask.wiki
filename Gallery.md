@@ -11,6 +11,35 @@ AnimeTaskの使用例を紹介します。
 
 [MIT LICENSE](https://github.com/kyubuns/AnimeTask/blob/main/LICENSE) will be applied to this code as well as the AnimeTask itself.
 
+## FIRST
+
+![gif_animation_040](https://user-images.githubusercontent.com/961165/113072188-6ca04f00-9201-11eb-9a34-0f4ab3a1dad6.gif)
+
+```csharp
+await Easing.Create<OutQuart>(to: 1f, duration: 0.3f).ToLocalScaleY(one);
+await Anime.Delay(0.2f);
+await Easing.Create<InOutQuart>(to: 0.3f, duration: 0.3f).ToLocalScale(one);
+await Anime.Delay(0.2f);
+
+await UniTask.WhenAll(
+    Easing.Create<OutQuart>(to: -200f, duration: 0.3f).ToLocalPositionX(one),
+    UniTask.Create(async () =>
+    {
+        await Anime.Delay(0.1f);
+        f.color = r.color = Color.white;
+        await UniTask.WhenAll(
+            Easing.Create<OutQuart>(start: -250f, end: -400f, duration: 0.1f).ToLocalPositionX(f),
+            Easing.Create<OutQuart>(start: -150f, end: 0f, duration: 0.1f).ToLocalPositionX(r)
+        );
+        await Anime.Delay(0.05f);
+        s.color = Color.white;
+        await Easing.Create<OutQuart>(start: 150f, end: 200f, duration: 0.05f).ToLocalPositionX(s);
+        t.color = Color.white;
+        await Easing.Create<OutQuart>(start: 350f, end: 400f, duration: 0.05f).ToLocalPositionX(t);
+    })
+);
+```
+
 ## サークルメニュー
 
 ![gif_animation_014](https://user-images.githubusercontent.com/961165/112911777-1368ea80-9131-11eb-8f20-eec29b0f067e.gif)
