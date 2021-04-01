@@ -11,6 +11,26 @@ AnimeTaskの使用例を紹介します。
 
 [MIT LICENSE](https://github.com/kyubuns/AnimeTask/blob/main/LICENSE) will be applied to this code as well as the AnimeTask itself.
 
+## マップ名表示
+
+![gif_animation_036](https://user-images.githubusercontent.com/961165/113364052-7d7dcb80-938d-11eb-97ac-b7ffb46dc9d4.gif)
+
+```csharp
+await UniTask.WhenAll(
+    Easing.Create<InQuart>(start: 0f, end: 1f, duration: 0.2f).ToLocalScaleY(square),
+    Easing.Create<InQuart>(start: 0f, end: 1f, duration: 0.2f).ToColorA(square)
+);
+
+await Easing.Create<InQuart>(to: 30f, duration: 0.5f).ToAnchoredPositionX(text);
+await Easing.Create<Linear>(to: -30f, duration: 1f).ToAnchoredPositionX(text);
+await Easing.Create<OutQuart>(to: -2000f, duration: 0.5f).ToAnchoredPositionX(text);
+
+await UniTask.WhenAll(
+    Easing.Create<OutQuart>(start: 1f, end: 0f, duration: 0.2f).ToLocalScaleY(square),
+    Easing.Create<OutQuart>(start: 1f, end: 0f, duration: 0.2f).ToColorA(square)
+);
+```
+
 ## スロット
 
 ![gif_animation_024](https://user-images.githubusercontent.com/961165/113223954-49d76e80-92c5-11eb-86e2-0aabc4363dc1.gif)
